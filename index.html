@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Колледж Зейнеп — Расписание</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Noto+Sans+KZ:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --green: #1a7a4a;
+            --green-light: #2da568;
+            --green-dark: #0f4f30;
+            --gold: #e8b84b;
+            --bg: #f4f7f5;
+            --card: #ffffff;
+            --text: #1a2e23;
+            --muted: #6b8c78;
+            --border: #d4e8db;
+            --accent: #e8f5ed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Noto Sans KZ', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, var(--green-light) 100%);
+            color: white;
+            padding: 20px 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(15, 79, 48, 0.3);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: var(--gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--green-dark);
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .header-sub {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        /* NAV TABS */
+        .nav-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .nav-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-tab {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .nav-tab.active {
+            background: var(--gold);
+            color: var(--green-dark);
+            border-color: var(--gold);
+            box-shadow: 0 2px 8px rgba(232, 184, 75, 0.4);
+        }
+
+        /* MAIN */
+        main {
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* SECTION */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ABOUT */
+        .about-hero {
+            background: linear-gradient(135deg, var(--green-dark), var(--green));
+            color: white;
+            border-radius: 16px;
+            padding: 24px 20px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '🌿';
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            font-size: 100px;
+            opacity: 0.08;
+        }
+
+        .about-hero h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .about-hero p {
+            font-size: 13px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .info-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(26, 122, 74, 0.06);
+        }
+
+        .info-card .ic-icon {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .info-card .ic-label {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .info-card .ic-val {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .info-card.full {
+            grid-column: 1/-1;
+        }
+
+        .specials-list {
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .specials-list h3 {
+            font-size: 14px;
+            font-weight: 700;
+            padding: 14px 16px 10px;
+            color: var(--green-dark);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green-light);
+            flex-shrink: 0;
+        }
+
+        .spec-text {
+            font-size: 13px;
+            line-height: 1.3;
+        }
+
+        /* SCHEDULE SECTION */
+        .schedule-header {
+            margin-bottom: 14px;
+        }
+
+        .schedule-header h2 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-bottom: 4px;
+        }
+
+        .schedule-header p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* COURSE SELECTOR */
+        .course-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .course-selector::-webkit-scrollbar {
+            display: none;
+        }
+
+        .course-btn {
+            background: var(--card);
+            border: 2px solid var(--border);
+            color: var(--muted);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .course-btn.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: white;
+            box-shadow: 0 2px 10px rgba(26, 122, 74, 0.3);
+        }
+
+        /* GROUP CARDS */
+        .group-card {
+            background: var(--card);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(26, 122, 74, 0.05);
+        }
+
+        .group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            cursor: pointer;
+            background: var(--accent);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .group-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--green-dark);
+        }
+
+        .group-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .group-arrow {
+            font-size: 16px;
+            color: var(--green);
+            transition: transform 0.25s;
+        }
+
+        .group-card.open .group-arrow {
+            transform: rotate(180deg);
+        }
+
+        .group-body {
+            display: none;
+            padding: 0 16px 12px;
+        }
+
+        .group-card.open .group-body {
+            display: block;
+        }
+
+        /* DAY BLOCK */
+        .day-block {
+            margin-top: 12px;
+        }
+
+        .day-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* LESSON ITEM */
+        .lesson {
+            display: flex;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .lesson:last-child {
+            border-bottom: none;
+        }
+
+        .lesson-num {
+            width: 22px;
+            height: 22px;
+            background: var(--green);
+            color: white;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-time {
+            font-size: 10px;
+            color: var(--muted);
+            margin-bottom: 2px;
+        }
+
+        .lesson-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .lesson-teacher {
+            font-size: 11px;
+            color: var(--green-light);
+            margin-top: 2px;
+        }
+
+        .lesson-room {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        /* CONTACTS */
+        .contact-card {
+            background: var(--card);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(26, 122, 74, 0.05);
+        }
+
+        .contact-card h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .contact-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .c-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .c-label {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .c-val {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        a.c-val {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 24px 16px;
+            font-size: 11px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            margin-top: 8px;
+        }
+
+        .footer .badge {
+            display: inline-block;
+            background: var(--accent);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 12px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--green-dark);
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">Z</div>
+            <div>
+                <div class="header-title">Колледж Зейнеп</div>
+                <div class="header-sub">Высший многопрофильный сельский колледж</div>
+            </div>
+        </div>
+        <div class="nav-scroll">
+            <button class="nav-tab active" onclick="showTab('about')">🏫 О колледже</button>
+            <button class="nav-tab" onclick="showTab('schedule')">📅 Расписание</button>
+            <button class="nav-tab" onclick="showTab('contacts')">📍 Контакты</button>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- ======================== ABOUT ======================== -->
+        <div id="tab-about" class="section active">
+            <div class="about-hero">
+                <h2>Добро пожаловать!</h2>
+                <p>Высший многопрофильный сельский колледж «Зейнеп» основан в 2022 году при поддержке AlmaU и Колледжа
+                    МАБ. Современное образование в живописном регионе Северного Казахстана.</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="ic-icon">📅</div>
+                    <div class="ic-label">Основан</div>
+                    <div class="ic-val">2022 год</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-icon">🏔️</div>
+                    <div class="ic-label">Регион</div>
+                    <div class="ic-val">СКО, Айыртауский р-н</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-icon">🎓</div>
+                    <div class="ic-label">Учредители</div>
+                    <div class="ic-val">AlmaU + Колледж МАБ</div>
+                </div>
+                <div class="info-card">
+                    <div class="ic-icon">🏠</div>
+                    <div class="ic-label">Общежитие</div>
+                    <div class="ic-val">Новое, бесплатно</div>
+                </div>
+                <div class="info-card full">
+                    <div class="ic-icon">🎯</div>
+                    <div class="ic-label">Миссия</div>
+                    <div class="ic-val">Подготовка востребованных специалистов со зрелыми профессиональными навыками и
+                        предпринимательским мышлением</div>
+                </div>
+            </div>
+
+            <div class="specials-list">
+                <h3>🎓 Специальности</h3>
+                <div class="spec-item">
+                    <div class="spec-dot"></div>
+                    <div class="spec-text">Программное обеспечение (ПО)</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-dot"></div>
+                    <div class="spec-text">Туризм (Т)</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-dot"></div>
+                    <div class="spec-text">Чрезвычайные ситуации (ЧС)</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-dot"></div>
+                    <div class="spec-text">Организация питания (ОП)</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-dot" style="background:#e8b84b"></div>
+                    <div class="spec-text">Web-дизайн и программирование</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-dot" style="background:#e8b84b"></div>
+                    <div class="spec-text">Сельское хозяйство и агробизнес</div>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card full">
+                    <div class="ic-icon">✨</div>
+                    <div class="ic-label">Преимущества</div>
+                    <div class="ic-val" style="font-weight:400; line-height:1.8; font-size:12px;">
+                        🍽️ Бесплатное 3-разовое питание<br>
+                        🏆 Гранты AlmaU после выпуска<br>
+                        💼 Помощь в трудоустройстве<br>
+                        🌿 Экологически чистый кампус
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================== SCHEDULE ======================== -->
+        <div id="tab-schedule" class="section">
+            <div class="schedule-header">
+                <h2>📅 Расписание занятий</h2>
+                <p>2-е полугодие 2026 года</p>
+            </div>
+
+            <div class="course-selector">
+                <button class="course-btn active" onclick="showCourse(1, this)">1 Курс</button>
+                <button class="course-btn" onclick="showCourse(2, this)">2 Курс</button>
+                <button class="course-btn" onclick="showCourse(3, this)">3 Курс</button>
+            </div>
+
+            <!-- ====== 1 КУРС ====== -->
+            <div id="course-1" class="course-content">
+
+                <!-- ПО-11 -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">ПО-11 (рус)</div>
+                            <div class="group-sub">Программное обеспечение • Каб. 112</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–08:45</div>
+                                    <div class="lesson-name">Кураторский час</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:50–10:00</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:15–11:25</div>
+                                    <div class="lesson-name">Иностранный язык (английский)</div>
+                                    <div class="lesson-teacher">Карерова С.Е.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:30–12:40</div>
+                                    <div class="lesson-name">Нач. военная и технологическая подготовка</div>
+                                    <div class="lesson-teacher">Кожахметов Н.Ш.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Русский язык</div>
+                                    <div class="lesson-teacher">Калижанова М.Б.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Кожахметов Н.Ш.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Глобальные компетенции / Биология</div>
+                                    <div class="lesson-teacher">Шураева А.Т. / Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Химия</div>
+                                    <div class="lesson-teacher">Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Физика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Казахский язык и литература</div>
+                                    <div class="lesson-teacher">Омиртай Д.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Информатика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">История Казахстана</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">География</div>
+                                    <div class="lesson-teacher">Шураева А.Т.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Графика и проектирование</div>
+                                    <div class="lesson-teacher">Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Физика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Т-11 каз -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">Т-11 (каз)</div>
+                            <div class="group-sub">Туризм • Каб. 103</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:50–10:00</div>
+                                    <div class="lesson-name">Информатика</div>
+                                    <div class="lesson-teacher">Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:15–11:25</div>
+                                    <div class="lesson-name">Дүниежүзі тарихы</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:30–12:40</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Ернар С.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Дене тәрбиесі</div>
+                                    <div class="lesson-teacher">Кожахметов Н.Ш.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Қазақстан тарихы</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Ернар С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Физика</div>
+                                    <div class="lesson-teacher">Ернар С.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Дене тәрбиесі</div>
+                                    <div class="lesson-teacher">Кожахметов Н.Ш.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Жаһандық құзыреттілік / Биология</div>
+                                    <div class="lesson-teacher">Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">География</div>
+                                    <div class="lesson-teacher">Райхан Ж.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Орыс тілі және әдебиеті</div>
+                                    <div class="lesson-teacher">Калижанова М.Б.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Шетел тілі (ағылшын)</div>
+                                    <div class="lesson-teacher">Карерова С.Е.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">География</div>
+                                    <div class="lesson-teacher">Райхан Ж.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Қазақ тілі</div>
+                                    <div class="lesson-teacher">Омиртай Д.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Ернар С.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ЧС-11 -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">ЧС-11 (рус)</div>
+                            <div class="group-sub">Чрезвычайные ситуации • Каб. 109</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:50–10:00</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Кожахметов Н.Ш.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:15–11:25</div>
+                                    <div class="lesson-name">Биология</div>
+                                    <div class="lesson-teacher">Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:30–12:40</div>
+                                    <div class="lesson-name">Информатика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Химия</div>
+                                    <div class="lesson-teacher">Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Всемирная история</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Русский язык</div>
+                                    <div class="lesson-teacher">Бостанова А.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Казахский язык и литература</div>
+                                    <div class="lesson-teacher">Омиртай Д.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Кожахметов Н.Ш.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Русская литература</div>
+                                    <div class="lesson-teacher">Бостанова А.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Графика и проектирование</div>
+                                    <div class="lesson-teacher">Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Иностранный язык (английский)</div>
+                                    <div class="lesson-teacher">Карерова С.Е.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Физика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Глобальные компетенции / География</div>
+                                    <div class="lesson-teacher">Шураева А.Т.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Т-12 -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">Т-12 (рус)</div>
+                            <div class="group-sub">Туризм • Каб. 113</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:50–10:00</div>
+                                    <div class="lesson-name">Химия</div>
+                                    <div class="lesson-teacher">Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:15–11:25</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:30–12:40</div>
+                                    <div class="lesson-name">Русский язык</div>
+                                    <div class="lesson-teacher">Бостанова А.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Казахский язык и литература</div>
+                                    <div class="lesson-teacher">Омиртай Д.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Информатика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Информатика</div>
+                                    <div class="lesson-teacher">Бектемирова М.А.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">География</div>
+                                    <div class="lesson-teacher">Шураева А.Т.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Кожахметов Н.Ш.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">География</div>
+                                    <div class="lesson-teacher">Шураева А.Т.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Глобальные компетенции / География</div>
+                                    <div class="lesson-teacher">Шураева А.Т.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ОП-11 -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">ОП-11 (каз)</div>
+                            <div class="group-sub">Организация питания • Каб. 110</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:50–10:00</div>
+                                    <div class="lesson-name">Қазақ тілі</div>
+                                    <div class="lesson-teacher">Омиртай Д.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:15–11:25</div>
+                                    <div class="lesson-name">Дене тәрбиесі</div>
+                                    <div class="lesson-teacher">Кожахметов Н.Ш.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:30–12:40</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Ернар С.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Биология</div>
+                                    <div class="lesson-teacher">Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Шетел тілі (ағылшын)</div>
+                                    <div class="lesson-teacher">Карерова С.Е.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Химия</div>
+                                    <div class="lesson-teacher">Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Дүниежүзі тарихы</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Жаһандық құзыреттілік / Қазақстан тарихы</div>
+                                    <div class="lesson-teacher">Райхан Ж. / Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Химия / Информатика</div>
+                                    <div class="lesson-teacher">Рыспамбетова / Жанзак</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Математика</div>
+                                    <div class="lesson-teacher">Ернар С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Қазақ әдебиеті</div>
+                                    <div class="lesson-teacher">Омиртай Д.К.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">География</div>
+                                    <div class="lesson-teacher">Райхан Ж.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Биология</div>
+                                    <div class="lesson-teacher">Рыспамбетова С.К.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Алғашқы әскери дайындық</div>
+                                    <div class="lesson-teacher">Кожахметов Н.Ш.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Дене тәрбиесі</div>
+                                    <div class="lesson-teacher">Кожахметов Н.Ш.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ====== 2 КУРС ====== -->
+            <div id="course-2" class="course-content" style="display:none">
+
+                <!-- ЧС-21с -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">ЧС-21с (каз)</div>
+                            <div class="group-sub">Чрезвычайные ситуации • Каб. 118</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–08:45</div>
+                                    <div class="lesson-name">Кураторлық сағат</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:50–10:00</div>
+                                    <div class="lesson-name">Құқық негізгі</div>
+                                    <div class="lesson-teacher">Байгалиев С.Б.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:15–11:25</div>
+                                    <div class="lesson-name">Авариялық-құтқару техникасы мен жабдықтары</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:30–12:40</div>
+                                    <div class="lesson-name">Авариялық-құтқару техникасы</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Авариялық-құтқару техникасы</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Авариялық-құтқару техникасы</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Дене тәрбиесі</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Философия негіздері</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">АКТ</div>
+                                    <div class="lesson-teacher">Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Авариялық-құтқару техникасы</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Авариялық-құтқару техникасы</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">АКТ</div>
+                                    <div class="lesson-teacher">Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Дене тәрбиесі</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Авариялық-құтқару техникасы</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Авариялық-құтқару техникасы</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">ИКТ</div>
+                                    <div class="lesson-teacher">Назаров Р.В.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ЧС-22с -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">ЧС-22с (рус)</div>
+                            <div class="group-sub">Чрезвычайные ситуации • Каб. 110</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник (недельное расписание)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–08:45</div>
+                                    <div class="lesson-name">Кураторский час</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:50–10:00</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:15–11:25</div>
+                                    <div class="lesson-name">Пожарная и аварийно-спасательная техника</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:30–12:40</div>
+                                    <div class="lesson-name">Пожарная и аварийно-спасательная техника</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Пожарная и аварийно-спасательная техника</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Пожарная и аварийно-спасательная техника</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Основы философии</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Основы права</div>
+                                    <div class="lesson-teacher">Байгалиев С.Б.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">ИКТ</div>
+                                    <div class="lesson-teacher">Назаров Р.В.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Пожарная и аварийно-спасательная техника</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Пожарная и аварийно-спасательная техника</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">ИКТ</div>
+                                    <div class="lesson-teacher">Назаров Р.В.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Пожарная и аварийно-спасательная техника</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Пожарная и аварийно-спасательная техника</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Пожарная и аварийно-спасательная техника</div>
+                                    <div class="lesson-teacher">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">ИКТ</div>
+                                    <div class="lesson-teacher">Назаров Р.В.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Т-21о -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">Т-21о (каз)</div>
+                            <div class="group-sub">Туризм • Каб. 103</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–08:45</div>
+                                    <div class="lesson-name">Кураторлық сағат</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:50–10:00</div>
+                                    <div class="lesson-name">Туризмдегі конфликтология</div>
+                                    <div class="lesson-teacher">Баделхан Х.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:15–11:25</div>
+                                    <div class="lesson-name">Мәдениеттану</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:30–12:40</div>
+                                    <div class="lesson-name">Қарым-қатынас дағдыларын дамыту</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Құқық негіздері</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Кәсіпорын экономикасы</div>
+                                    <div class="lesson-teacher">Такенова Д.У.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Кәсіпкерлік қызмет негіздері</div>
+                                    <div class="lesson-teacher">Зиязиева Л.Р.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Туризмдегі конфликтология</div>
+                                    <div class="lesson-teacher">Баделхан Х.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Әлеуметтану және саясаттану негіздері</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Туризмдегі конфликтология</div>
+                                    <div class="lesson-teacher">Баделхан Х.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Кәсіпкерлік қызмет негіздері</div>
+                                    <div class="lesson-teacher">Зиязиева Л.Р.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Туризмдегі конфликтология</div>
+                                    <div class="lesson-teacher">Баделхан Х.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Т-22о -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">Т-22о (рус) / Т-22с (рус)</div>
+                            <div class="group-sub">Туризм • Каб. 113 / Каб. 102</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–08:45</div>
+                                    <div class="lesson-name">Кураторский час</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:50–10:00</div>
+                                    <div class="lesson-name">Конфликтология в туризме</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:15–11:25</div>
+                                    <div class="lesson-name">Конфликтология в туризме</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:30–12:40</div>
+                                    <div class="lesson-name">Основы предпринимательской деятельности</div>
+                                    <div class="lesson-teacher">Зиязиева Л.Р.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Конфликтология в туризме</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Психология</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Конфликтология в туризме</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Основы права</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Экономика предприятия</div>
+                                    <div class="lesson-teacher">Такенова Д.У.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Основы социологии и политологии</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Конфликтология в туризме</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Конфликтология в туризме</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Конфликтология в туризме</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Культурология</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Конфликтология в туризме</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ПО-21о / ПО-22о -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">ПО-21о/22о (рус/каз)</div>
+                            <div class="group-sub">Программное обеспечение • Каб. 114/115 • Вечерняя смена</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–14:45</div>
+                                    <div class="lesson-name">Кураторский час</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:50–16:00</div>
+                                    <div class="lesson-name">Web дизайн</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:10–17:20</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:25–18:35</div>
+                                    <div class="lesson-name">Web дизайн</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Культурология</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">Основы права</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Web дизайн</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Мәдениеттану</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Web дизайн</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">Web дизайн / Основы права</div>
+                                    <div class="lesson-teacher">Назаров / Уалиев</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Web дизайн</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Web дизайн</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Web дизайн</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">Әлеуметтану және саясаттану негіздері</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Web дизайн</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Психология</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ОП-21, ОП-22 -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">ОП-21о (каз) / ОП-22о (рус)</div>
+                            <div class="group-sub">Организация питания • Каб. 110/104 • Вечерняя смена</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–14:45</div>
+                                    <div class="lesson-name">Кураторский час</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:50–16:00</div>
+                                    <div class="lesson-name">Психология и этика проф. деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А. / Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:15–17:25</div>
+                                    <div class="lesson-name">Психология и этика проф. деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А. / Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:30–18:40</div>
+                                    <div class="lesson-name">Этика делового общения</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Психология</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">ПМ (Экономика)</div>
+                                    <div class="lesson-teacher">Зиязиева Л.Р.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Психология и этика проф. деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А. / Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Психология и этика проф. деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А. / Уалиев С.С.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">Психология и этика проф. деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А. / Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Психология и этика проф. деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А. / Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Психология и этика проф. деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А. / Уалиев С.С.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Культурология</div>
+                                    <div class="lesson-teacher">Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">Психология и этика проф. деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А. / Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Психология и этика проф. деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А. / Уалиев С.С.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Психология и этика проф. деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А. / Уалиев С.С.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ====== 3 КУРС ====== -->
+            <div id="course-3" class="course-content" style="display:none">
+
+                <!-- ПО-31, 32, 33 -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">ПО-31о (каз) / ПО-33о (каз)</div>
+                            <div class="group-sub">Программное обеспечение • Каб. 116</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–14:45</div>
+                                    <div class="lesson-name">Кураторлық сағат</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Әлеуметтану және саясаттану негіздері</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">Әлеуметтану және саясаттану негіздері</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Әлеуметтану және саясаттану негіздері</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг (вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ПО-32 -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">ПО-32о (рус)</div>
+                            <div class="group-sub">Программное обеспечение • Каб. 104 • Вечерняя смена</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник (с 02.03.2026)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:30–15:10</div>
+                                    <div class="lesson-name">Кураторский час</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">Основы социологии и политологии</div>
+                                    <div class="lesson-teacher">Бостанова А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Основы социологии и политологии</div>
+                                    <div class="lesson-teacher">Бостанова А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Основы социологии и политологии</div>
+                                    <div class="lesson-teacher">Бостанова А.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник–Пятница</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Физическая культура / Основы соц. и политол.</div>
+                                    <div class="lesson-teacher">Фатхиева / Бостанова</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">Основы социологии и политологии</div>
+                                    <div class="lesson-teacher">Бостанова А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Основы социологии и политологии</div>
+                                    <div class="lesson-teacher">Бостанова А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Основы социологии и политологии</div>
+                                    <div class="lesson-teacher">Бостанова А.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Т-31о / Т-32о -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">Т-31о (каз) / Т-32о (рус)</div>
+                            <div class="group-sub">Туризм 3 курс • Каб. 111/102</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–08:45</div>
+                                    <div class="lesson-name">Кураторлық сағат</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:50–10:00</div>
+                                    <div class="lesson-name">Туристские услуги и безопасность туристов</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:15–11:25</div>
+                                    <div class="lesson-name">Туристік қызметтер және туристердің қауіпсіздігі</div>
+                                    <div class="lesson-teacher">Баделхан Х.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:30–12:40</div>
+                                    <div class="lesson-name">Туристские услуги и безопасность туристов</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Туристские услуги и безопасность туристов</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Туристік қызметтер / Туристские услуги</div>
+                                    <div class="lesson-teacher">Баделхан / Омаров</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Туристские услуги и безопасность туристов</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">Туристские услуги и безопасность туристов</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Туристские услуги и безопасность туристов</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">Туристік қызметтер</div>
+                                    <div class="lesson-teacher">Баделхан Х.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Туристік қызметтер</div>
+                                    <div class="lesson-teacher">Баделхан Х.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">5</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">13:05–14:15</div>
+                                    <div class="lesson-name">Туристік қызметтер</div>
+                                    <div class="lesson-teacher">Баделхан Х.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00–09:10</div>
+                                    <div class="lesson-name">Туристские услуги и безопасность туристов</div>
+                                    <div class="lesson-teacher">Омаров Ж.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15–10:25</div>
+                                    <div class="lesson-name">—</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35–11:45</div>
+                                    <div class="lesson-name">Туристік қызметтер</div>
+                                    <div class="lesson-teacher">Баделхан Х.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50–13:00</div>
+                                    <div class="lesson-name">—</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ПО-21с вечер СМАРТ -->
+                <div class="group-card">
+                    <div class="group-header" onclick="toggleGroup(this)">
+                        <div>
+                            <div class="group-title">ПО-21с (каз) — СМАРТ</div>
+                            <div class="group-sub">Программное обеспечение • Каб. 115 • Утро + Вечер</div>
+                        </div>
+                        <div class="group-arrow">▼</div>
+                    </div>
+                    <div class="group-body">
+                        <div class="day-block">
+                            <div class="day-label">Понедельник (с 26.01.2026)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:50–16:00</div>
+                                    <div class="lesson-name">Разработка и проектирование БД</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:10–17:20</div>
+                                    <div class="lesson-name">Физическая культура</div>
+                                    <div class="lesson-teacher">Фатхиева Л.И.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:25–18:35</div>
+                                    <div class="lesson-name">Разработка и проектирование БД</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Вторник (с 27.01.2026)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:10</div>
+                                    <div class="lesson-name">Культурология</div>
+                                    <div class="lesson-teacher">Байгалиев С.Б.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:15–16:25</div>
+                                    <div class="lesson-name">Основы права</div>
+                                    <div class="lesson-teacher">Байгалиев С.Б.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">16:35–17:45</div>
+                                    <div class="lesson-name">Разработка и проектирование БД</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:50–19:00</div>
+                                    <div class="lesson-name">Разработка и проектирование БД</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Среда (утро/вечер)</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">08:00/14:00</div>
+                                    <div class="lesson-name">Разработка и проектирование БД / Психология</div>
+                                    <div class="lesson-teacher">Назаров / Жанимхан</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">09:15/15:35</div>
+                                    <div class="lesson-name">Разработка и проектирование БД</div>
+                                    <div class="lesson-teacher">Назаров Р.В. / Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">10:35/17:05</div>
+                                    <div class="lesson-name">Экономика предприятия</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">11:50/18:20</div>
+                                    <div class="lesson-name">Основы права</div>
+                                    <div class="lesson-teacher">Байгалиев С.Б.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="day-block">
+                            <div class="day-label">Четверг</div>
+                            <div class="lesson">
+                                <div class="lesson-num">1</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">14:00–15:30</div>
+                                    <div class="lesson-name">Основы предпринимательской деятельности</div>
+                                    <div class="lesson-teacher">Жанимхан А.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">2</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">15:35–16:55</div>
+                                    <div class="lesson-name">Разработка и проектирование БД</div>
+                                    <div class="lesson-teacher">Назаров Р.В.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">3</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">17:05–18:15</div>
+                                    <div class="lesson-name">Разработка и проектирование БД</div>
+                                    <div class="lesson-teacher">Жанзак Б.М.</div>
+                                </div>
+                            </div>
+                            <div class="lesson">
+                                <div class="lesson-num">4</div>
+                                <div class="lesson-info">
+                                    <div class="lesson-time">18:20–19:30</div>
+                                    <div class="lesson-name">Мәдениеттану</div>
+                                    <div class="lesson-teacher">Байгалиев С.Б.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ======================== CONTACTS ======================== -->
+        <div id="tab-contacts" class="section">
+
+            <div class="contact-card">
+                <h3>📍 Адрес и расположение</h3>
+                <div class="contact-row">
+                    <div class="c-icon">🏠</div>
+                    <div>
+                        <div class="c-label">Адрес</div>
+                        <div class="c-val">СКО, Айыртауский район, с. Лобаново, ул. Абая, 61</div>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <div class="c-icon">📮</div>
+                    <div>
+                        <div class="c-label">Почтовый индекс</div>
+                        <div class="c-val">150115</div>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <div class="c-icon">🗺️</div>
+                    <div>
+                        <div class="c-label">Регион</div>
+                        <div class="c-val">Северо-Казахстанская область, Казахстан</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <h3>🌐 Онлайн</h3>
+                <div class="contact-row">
+                    <div class="c-icon">💻</div>
+                    <div>
+                        <div class="c-label">Официальный сайт</div>
+                        <a href="https://zeinep.edu.kz" class="c-val">zeinep.edu.kz</a>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <div class="c-icon">🎓</div>
+                    <div>
+                        <div class="c-label">Учредитель</div>
+                        <a href="https://almau.edu.kz" class="c-val">AlmaU (almau.edu.kz)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <h3>🏛️ О структуре</h3>
+                <div class="contact-row">
+                    <div class="c-icon">📚</div>
+                    <div>
+                        <div class="c-label">Школы колледжа</div>
+                        <div class="c-val" style="font-weight:400; line-height:1.8; font-size:12px;">
+                            🏫 Школа предпринимательства<br>
+                            🌿 Школа туризма и гостеприимства<br>
+                            👩‍🏫 Школа подготовки педагогических кадров<br>
+                            🌾 Школа сельскохозяйственных специалистов
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <h3>📋 Полезная информация</h3>
+                <div class="contact-row">
+                    <div class="c-icon">📅</div>
+                    <div>
+                        <div class="c-label">Расписание актуально</div>
+                        <div class="c-val">2-е полугодие 2026 г.</div>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <div class="c-icon">🔔</div>
+                    <div>
+                        <div class="c-label">Важно</div>
+                        <div class="c-val" style="font-weight:400; font-size:12px;">Расписание может изменяться.
+                            Уточняйте актуальную информацию у куратора или на доске объявлений.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <div class="footer">
+        <div class="badge">🌿 Колледж Зейнеп • Лобаново</div>
+        <div>Высший многопрофильный сельский колледж<br>Северо-Казахстанская область • 2022</div>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showCourse(num, btn) {
+            document.querySelectorAll('.course-content').forEach(c => c.style.display = 'none');
+            document.querySelectorAll('.course-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('course-' + num).style.display = 'block';
+            btn.classList.add('active');
+        }
+
+        function toggleGroup(header) {
+            const card = header.parentElement;
+            card.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>
